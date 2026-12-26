@@ -2,6 +2,8 @@
 
 An offline 3D block sandbox built with WebGL and plain JavaScript. Seeded 192 × 192 worlds include rolling hills, trees, dirt layers, and deep stone. Terrain is generated and rendered in chunks.
 
+Play it on your browser here: https://ryanchantech.github.io/Blockfield/
+
 ## Run locally
 
 Open `index.html` in a desktop browser with WebGL enabled. Choose a mode and click **Enter world** to capture the mouse.
