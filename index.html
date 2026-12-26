@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Blockfield</title><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="world"></canvas>
+<div id="hud"><div class="brand"><span class="logo">◆</span> BLOCKFIELD <small id="modeLabel">SURVIVAL WORLD</small></div><div id="coords"></div><div class="saveReminder"><kbd>Esc</kbd> Save / Load</div></div>
+<div id="crosshair"></div><div id="breakMeter" hidden><i></i></div><div id="mobLabel" hidden></div><div id="notice"></div>
+<div id="bottom"><div id="health" aria-label="Health"></div><div id="selected"></div><div id="hotbar"></div><div class="hint">1–9 select <b>·</b> Hold left to break or hit <b>·</b> Right click place or eat <b>·</b> E inventory</div></div>
+<div id="touchControls" hidden>
+ <div id="joystick" aria-label="Movement joystick"><div id="stickKnob"></div></div>
+ <div class="touchTop"><button id="touchPause" aria-label="Pause and save">Pause / Save</button><button id="touchInventory">Inventory</button></div>
+ <div class="touchActions"><button id="touchJump">Jump</button><button id="touchPlace">Place / Eat</button><button id="touchBreak">Break / Hit</button></div>
+</div>
+<div id="inventoryScreen" hidden><div class="inventoryPanel" role="dialog" aria-modal="true" aria-labelledby="inventoryTitle"><header><div><div class="eyebrow">BLOCKFIELD</div><h2 id="inventoryTitle">Inventory &amp; Crafting</h2></div><button id="closeInventory" aria-label="Close inventory">Close <span>×</span></button></header>
+<div class="craftLayout"><div><div class="inventoryLabel">Crafting · 3 × 3</div><div class="craftRow"><div id="craftGrid" class="craftGrid"></div><span class="craftArrow">→</span><button id="craftResult" class="slot empty" aria-label="Craft result"><i></i><small></small><strong class="amount"></strong></button></div><p id="craftStatus" class="craftStatus"></p></div>
+<div><div class="inventoryLabel">Recipe book</div><div id="recipeBook" class="recipeBook"></div></div></div>
+<p class="desktopHelp">Click a stack, then a slot to move it. Right-click a slot to place one item from the selected stack.</p><p class="touchHelp">Tap a stack, then a slot to move it. Use the single-item button to split stacks.</p><button id="singleItem" class="touchHelp">Place one item</button>
+<div class="inventoryLabel">Backpack</div><div id="backpackGrid" class="inventoryGrid"></div><div class="inventoryLabel">Hotbar</div><div id="inventoryHotbar" class="inventoryGrid"></div><p class="inventoryFoot">E to close · 64 items per stack</p></div></div>
+<div id="overlay"><section><div class="eyebrow">BLOCK SANDBOX</div><h1>Blockfield</h1><p>A little world to build in.</p><label class="modeLabel" for="mode">Game mode</label><select id="mode"><option value="survival">Survival</option><option value="creative">Creative</option></select><p class="modeHelp" id="modeHelp"></p><label class="modeLabel" for="inputMode">Controls</label><select id="inputMode"><option value="auto">Automatic</option><option value="touch">Touch</option><option value="desktop">Keyboard &amp; mouse</option></select><button id="play">Enter world <span>→</span></button>
+<div class="savePanel"><h2>Save &amp; load worlds</h2><p class="saveHint">Save your current game or open a previous world.</p><label class="modeLabel" for="saveName">Save name</label><input id="saveName" maxlength="40" value="My world"><div class="saveActions"><button id="saveWorld">Save world</button><button id="newWorld">New world</button></div>
+<label class="modeLabel" for="saveList">Saved worlds</label><select id="saveList"></select><button id="loadWorld">Load selected</button>
+<div class="saveActions"><button id="exportWorld">Export file</button><button id="importWorld">Import file</button></div><input id="worldFile" type="file" accept=".json,application/json" hidden><p id="saveStatus" role="status"></p></div>
+<div class="controls desktopHelp"><div><kbd>W A S D</kbd><span>Move</span></div><div><kbd>Mouse</kbd><span>Look</span></div><div><kbd>Space</kbd><span>Jump</span></div><div><kbd>E</kbd><span>Inventory</span></div><div><kbd>Esc</kbd><span>Pause</span></div></div><p class="touchHelp">Use the joystick to move and drag the world to look. Hold Break / Hit to interact.</p><p class="foot desktopHelp">Click to capture your mouse. Changing mode starts a fresh world.</p></section></div>
+<script src="game.js"></script></body></html>

@@ -1,0 +1,109 @@
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#9dcdf1;color:white;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}#hud{position:fixed;top:22px;left:24px;pointer-events:none;text-shadow:0 1px 4px #23384d88}.brand{font-weight:800;letter-spacing:2px;font-size:17px}.logo{color:#a6ef83}.brand small{display:block;font-size:9px;letter-spacing:2.1px;opacity:.8;margin-top:3px}#coords{font:12px monospace;margin-top:12px;opacity:.85}#crosshair{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 1px 2px #222)}#crosshair:before,#crosshair:after{content:"";position:absolute;background:white}#crosshair:before{width:2px;height:18px;left:8px}#crosshair:after{height:2px;width:18px;top:8px}#bottom{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}#hotbar{display:flex;gap:5px;background:#182534a8;padding:6px;border:1px solid #ffffff44;border-radius:9px}.slot{width:58px;height:58px;display:grid;place-items:center;position:relative;border:1px solid #ffffff38;border-radius:5px;background:#ffffff12}.slot.active{border:2px solid #fff;background:#ffffff35;box-shadow:0 0 0 2px #253646}.slot i{width:28px;height:28px;display:block;image-rendering:pixelated;background-size:cover;box-shadow:3px 4px 0 #0005}.slot small{position:absolute;top:2px;left:5px;font:10px monospace}.hint,.foot{font-size:12px;opacity:.8}.hint{margin-top:9px;text-shadow:0 1px 3px #263b51}.hint b{padding:0 3px}#selected{font-size:14px;font-weight:650;margin-bottom:7px;text-shadow:0 1px 3px #263b51}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#152b3f72,#152b3f30);backdrop-filter:blur(5px)}#overlay.hidden{display:none}section{width:min(420px,90vw);padding:32px;background:#172a3aee;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 20px 70px #18293d55}.eyebrow{font-size:10px;letter-spacing:2px;color:#a5dc91;font-weight:750}h1{font-size:48px;letter-spacing:-2px;margin:7px 0 0;line-height:1.1}section p{color:#d1dfeb;margin:8px 0 20px}button{width:100%;border:0;border-radius:8px;background:#a9e78b;color:#173024;padding:14px 16px;font-size:16px;font-weight:750;cursor:pointer;text-align:left}button:hover{background:#bdf39f}button span{float:right}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.controls div{display:flex;align-items:center;gap:8px;font-size:13px;color:#d7e4ee}kbd{background:#ffffff18;border:1px solid #ffffff30;border-radius:4px;padding:4px 6px;font:12px monospace}section .foot{margin:20px 0 0;line-height:1.5}#notice{position:fixed;top:20px;right:20px;font-size:12px;text-shadow:0 1px 3px #222}
+/* Survival and mode controls */
+.modeLabel{display:block;font-size:12px;font-weight:700;color:#c9d9e6;margin:0 0 6px}
+#mode{width:100%;padding:11px 12px;background:#233b4e;color:#fff;border:1px solid #ffffff40;border-radius:7px;font:inherit}
+section .modeHelp{font-size:12px;line-height:1.45;margin:8px 0 16px;min-height:35px}
+#health{margin-top:8px;font-size:20px;letter-spacing:2px;line-height:1.1}
+#health[hidden]{display:none}
+#health .full{color:#ef625b;text-shadow:1px 2px #722e2b}
+#health .half{color:#ef625b;opacity:.65}
+#health .lost{color:#344355}
+.slot.empty i{visibility:hidden}
+.amount{position:absolute;right:4px;bottom:2px;font:700 13px monospace;text-shadow:1px 1px 2px #000}
+#notice{background:#172a3abf;padding:7px 11px;border-radius:6px;pointer-events:none}
+#notice:empty{display:none}
+#bottom #health{margin:0 0 5px;text-align:left}
+#breakMeter{position:fixed;left:50%;top:calc(50% + 19px);transform:translateX(-50%);width:52px;height:5px;background:#172a3acc;border:1px solid #ffffff80;border-radius:3px;overflow:hidden;pointer-events:none}
+#breakMeter i{display:block;height:100%;width:0;background:#d5efaa}
+#breakMeter[hidden],#inventoryScreen[hidden]{display:none}
+#inventoryScreen{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#13233499;backdrop-filter:blur(3px)}
+.inventoryPanel{width:min(570px,94vw);max-height:94vh;overflow:auto;background:#172a3af5;border:1px solid #ffffff38;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0005}
+.inventoryPanel header{display:flex;align-items:center;justify-content:space-between}
+.inventoryPanel h2{margin:3px 0 0;font-size:30px;letter-spacing:-1px}
+.inventoryPanel header button{width:auto;padding:8px 12px;font-size:13px}
+.inventoryPanel header button span{float:none;margin-left:5px}
+.inventoryPanel p{font-size:13px;color:#c5d5e2;margin:8px 0 15px}
+.inventoryLabel{font-size:11px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:#a9dc98;margin:12px 0 6px}
+.inventoryGrid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.inventoryGrid .slot{width:auto;height:auto;aspect-ratio:1;cursor:pointer}
+.inventoryGrid .slot.moving{border:2px solid #b4ef91;background:#a9e78b40}
+.inventoryGrid .slot:hover{background:#ffffff30}
+.inventoryGrid .slot i{width:55%;height:auto;aspect-ratio:1}
+.inventoryPanel .inventoryFoot{margin:12px 0 0;font-size:11px;opacity:.75}
+#overlay{z-index:4}
+.inventoryPanel{width:min(730px,96vw)}
+.craftLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.85fr);gap:20px;align-items:start}
+.craftRow{display:flex;align-items:center;gap:10px}
+.craftGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(180px,65%)}
+.craftGrid .slot,#craftResult{width:auto;height:auto;aspect-ratio:1;cursor:pointer}
+.craftGrid .slot i,#craftResult i{width:55%;height:auto;aspect-ratio:1}
+.craftGrid .slot.moving{border:2px solid #b4ef91;background:#a9e78b40}
+.craftArrow{font-size:23px;color:#a9dc98}
+#craftResult{width:52px;flex-shrink:0;padding:0;background:#ffffff12;border:1px solid #ffffff38;text-align:center}
+#craftResult.ready{border:2px solid #a9e78b;background:#a9e78b25}
+.inventoryPanel .craftStatus{font-size:12px;margin:7px 0 0;min-height:18px}
+.recipeBook{display:grid;grid-template-columns:1fr;gap:4px;max-height:205px;overflow:auto;padding-right:3px}
+.recipeButton{width:100%;padding:7px 8px;font-size:11px;font-weight:650;color:#dcead6;background:#ffffff15;border:1px solid #ffffff24;border-radius:5px}
+.recipeButton:hover{background:#a9e78b35}
+.recipeButton i{float:left;width:24px;height:24px;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;margin-right:8px}
+.recipeButton span{float:none;display:block}
+.recipeButton small{display:block;font-size:10px;font-weight:400;color:#b5c7d7}
+@media(max-width:550px){.craftLayout{grid-template-columns:1fr;gap:4px}.recipeBook{max-height:100px}.inventoryPanel{padding:14px}.slot i{width:22px;height:22px}#hotbar .slot{width:9vw;height:9vw}}
+#overlay section{max-height:94vh;overflow:auto}
+.savePanel{margin-top:14px;border-top:1px solid #ffffff30;padding-top:10px}
+.savePanel summary{font-size:13px;font-weight:700;color:#c8e8b7;cursor:pointer}
+.savePanel .modeLabel{margin-top:12px}
+.savePanel input:not([type=file]),#saveList{width:100%;padding:8px 10px;color:#fff;background:#233b4e;border:1px solid #ffffff40;border-radius:6px;font:inherit}
+.savePanel button{font-size:12px;padding:9px 10px;margin-top:5px;text-align:center}
+.savePanel button:disabled{opacity:.45;cursor:default}
+.saveActions{display:flex;gap:6px}
+.savePanel #saveStatus{margin:6px 0 0;font-size:12px}
+.savePanel{border:1px solid #a9e78b55;border-radius:10px;padding:12px;background:#a9e78b0d}
+.savePanel h2{font-size:19px;margin:0;color:#d3efc3}
+.savePanel .saveHint{font-size:12px;margin:3px 0 9px}
+.savePanel .modeLabel{margin-top:8px}
+.savePanel button{font-size:13px;min-height:34px}
+.saveReminder{margin-top:10px;font-size:12px;color:#fff}
+.saveReminder kbd{background:#172a3aaa}
+#notice{top:20px}
+#mobLabel{position:fixed;top:calc(50% + 30px);left:50%;transform:translateX(-50%);padding:4px 9px;background:#172a3ac9;border-radius:5px;font:12px monospace;pointer-events:none}
+#inputMode{width:100%;padding:10px;color:#fff;background:#233b4e;border:1px solid #ffffff40;border-radius:7px;font:inherit;margin-bottom:10px}
+.touchHelp{display:none}
+.touchMode .touchHelp{display:block}
+.touchMode .desktopHelp{display:none}
+#touchControls[hidden]{display:none}
+#touchControls{position:fixed;inset:0;z-index:2;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.touchMode #world{touch-action:none}
+.touchMode #bottom{bottom:calc(10px + env(safe-area-inset-bottom));z-index:3}
+.touchMode #bottom .hint{display:none}
+.touchMode #hotbar{pointer-events:auto;gap:3px;padding:4px}
+.touchMode #hotbar .slot{width:min(9vw,48px);height:min(9vw,48px);cursor:pointer}
+.touchMode #hotbar .slot i{width:55%;height:55%}
+.touchMode #bottom #health{font-size:17px}
+.touchMode #selected{font-size:12px;margin-bottom:4px}
+.touchMode #hud{top:calc(10px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left))}
+.touchMode .saveReminder{display:none}
+.touchTop,.touchActions{position:absolute;display:flex;gap:7px;pointer-events:auto}
+.touchTop{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+.touchActions{right:calc(12px + env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom));flex-direction:column;align-items:flex-end}
+#touchControls button{width:auto;padding:10px 13px;background:#172a3ac9;color:#fff;border:1px solid #ffffff70;border-radius:12px;font-size:13px;text-align:center;touch-action:none;min-height:42px}
+#touchControls button:active{background:#5b8452}
+#touchBreak{background:#386345e0!important}
+#joystick{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(108px + env(safe-area-inset-bottom));width:clamp(90px,25vw,145px);aspect-ratio:1;border-radius:50%;background:#172a3a77;border:2px solid #ffffff65;pointer-events:auto;touch-action:none}
+#stickKnob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38%;height:38%;border-radius:50%;background:#d9e9d7aa;border:1px solid #ffffff99;pointer-events:none}
+#singleItem{width:auto;padding:8px 12px;font-size:12px;margin-bottom:8px}
+.touchMode #inventoryScreen{touch-action:pan-y}
+.touchMode #notice{top:calc(65px + env(safe-area-inset-top));right:10px}
+@media(max-width:420px){
+ .touchMode .brand{font-size:14px;letter-spacing:1px}
+ .touchTop{gap:4px}
+ #touchControls .touchTop button{font-size:11px;padding:7px 8px;min-height:34px}
+ .touchMode #coords{margin-top:5px;font-size:10px}
+}
+@media(max-height:500px) and (pointer:coarse){
+ .touchActions,#joystick{bottom:calc(80px + env(safe-area-inset-bottom))}
+ #joystick{width:clamp(75px,23vh,110px)}
+ #touchControls button{min-height:34px;padding:6px 10px;font-size:12px}
+ .touchMode #hotbar .slot{width:min(7vw,36px);height:min(7vw,36px)}
+ .touchMode #bottom #health{font-size:14px}
+}
